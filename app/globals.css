@@ -274,3 +274,6 @@ body {
 /* ===== DETAILS / SUMMARY RESET ===== */
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
+
+
+/* new */
