@@ -1,69 +1,90 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Free Training", href: "/free-training" },
+  { label: "Programs", href: "/programs" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
-                <span className="material-symbols-outlined">school</span>
-              </div>
-              <span className="text-2xl font-extrabold tracking-tight text-[#131118]">
-                BCS
-              </span>
-            </Link>
-          </div>
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link
-              className="text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
-              href="/program"
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-[1000] h-[68px] flex items-center justify-between px-6 md:px-10 bg-plum-deep/97 backdrop-blur-xl border-b border-white/5">
+        
+        {/* Logo */}
+        <Link href="/" className="font-serif font-bold text-white text-lg tracking-tight shrink-0">
+          Business <span className="text-gold">Consulting</span> School
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <Link 
+              key={link.href} 
+              href={link.href}
+              className="font-sans text-[11px] font-bold uppercase tracking-widest text-white/50 hover:text-gold transition-colors duration-300"
             >
-              Program
+              {link.label}
             </Link>
-            <Link
-              className="text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
-              href="/syllabus"
-            >
-              Curriculum
-            </Link>
-            <Link
-              className="text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
-              href="/mentorship"
-            >
-              Mentorship
-            </Link>
-            <Link
-              className="text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
-              href="/pricing"
-            >
-              Pricing
-            </Link>
-            <Link
-              className="text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
-              href="/reviews"
-            >
-              Reviews
-            </Link>
-          </div>
-          {/* CTA */}
-          <div className="flex items-center gap-4">
-            <Link
-              href="/pricing"
-              className="hidden md:flex bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20"
-            >
-              Register
-            </Link>
-            {/* Mobile Menu Button */}
-            <button className="md:hidden p-2 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100">
-              <span className="material-symbols-outlined">menu</span>
-            </button>
-          </div>
+          ))}
+          <Link 
+            href="/programs" 
+            className="btn btn-gold px-6 py-2.5 text-[11px] font-black uppercase tracking-widest"
+          >
+            Apply Now
+          </Link>
         </div>
-      </div>
-    </nav>
+
+        {/* Mobile Hamburger */}
+        <button 
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="lg:hidden text-white text-2xl p-2 outline-none"
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <span>✕</span> : <span>☰</span>}
+        </button>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed top-[68px] left-0 right-0 bottom-0 z-[999] bg-plum-deep flex flex-col p-10 border-t border-white/5"
+          >
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <Link 
+                  key={link.href} 
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="font-serif text-2xl text-white/70 hover:text-white py-4 border-b border-white/5 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link 
+                href="/programs" 
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-gold w-full justify-center py-5 text-sm font-black uppercase tracking-widest mt-10"
+              >
+                Apply Now
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

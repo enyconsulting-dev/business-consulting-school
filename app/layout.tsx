@@ -1,32 +1,47 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Playfair_Display, Sora } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ExitPopup } from "@/components/ExitPopup";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
     template: "%s | Business Consulting School",
-    default: "Business Consulting School - Executive Mentorship",
+    default:
+      "Business Consulting School | Turn Expertise Into Consulting Revenue",
   },
   description:
-    "Transition from executive leadership to a six or seven-figure independent consultant. Join the elite network of executives building high-profit practices.",
+    "Build a six-figure consulting practice. Frameworks, templates, coaching. From employee to consultant.",
   keywords: [
-    "consulting",
-    "mentorship",
-    "executive coaching",
-    "business school",
-    "career transition",
+    "business consulting",
+    "consulting school",
+    "consulting training",
+    "six-figure consulting",
+    "Eno Eka",
+    "ENY Consulting",
+    "consulting practice",
+    "consulting business",
   ],
   openGraph: {
-    title: "Business Consulting School",
+    title: "Business Consulting School | Turn Expertise Into Consulting Revenue",
     description:
-      "Transition from executive leadership to a six or seven-figure independent consultant.",
+      "Build a six-figure consulting practice. Frameworks, templates, coaching. From employee to consultant.",
     type: "website",
     locale: "en_US",
     siteName: "Business Consulting School",
@@ -39,17 +54,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className={`${manrope.variable} antialiased`}>
+    <html lang="en" className={`${playfair.variable} ${sora.variable}`}>
+      <body className="antialiased">
         <Navbar />
         {children}
         <Footer />
+        <ExitPopup />
       </body>
     </html>
   );

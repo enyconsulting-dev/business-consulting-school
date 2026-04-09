@@ -1,365 +1,170 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6 }
+};
+
+const ecosystemTiers = [
+  {
+    tier: "Tier 1",
+    name: "Business Analysis School",
+    body: "Break into tech. Land six-figure roles. Build your foundation.",
+    url: "https://businessanalysisschool.com",
+    current: false,
+    cta: "Visit Business Analysis School"
+  },
+  {
+    tier: "Tier 2",
+    name: "Business Consulting School",
+    body: "Package your expertise. Launch your consulting practice. Build recurring revenue. [YOU ARE HERE]",
+    url: "/",
+    current: true,
+    cta: null
+  },
+  {
+    tier: "Tier 3",
+    name: "Thought Leadership Business School",
+    body: "Monetize at the highest level. Speaking, advisory, media, authority.",
+    url: "https://thoughtleadershipbusinessschool.com",
+    current: false,
+    cta: "Visit Thought Leadership Business School"
+  }
+];
+
 export default function AboutPage() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-20 overflow-hidden bg-background-dark">
-        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] bg-primary/20 rounded-full blur-3xl -z-10"></div>
-        <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[600px] h-[600px] bg-accent-gold/10 rounded-full blur-3xl -z-10"></div>
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="text-accent-gold font-bold uppercase tracking-widest text-sm mb-4 block">
-            About Us
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight mb-8">
-            Empowering the Next Generation of{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">
-              Independent Advisors
-            </span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            We are a collective of former Big 4 partners and executive
-            consultants dedicated to helping seasoned professionals break free
-            from the corporate ladder.
-          </p>
-        </div>
-      </section>
+    <div className="pt-[68px]">
+      {/* ===== HERO ===== */}
+      <section className="py-24 bg-white overflow-hidden">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-12"
+          >
+            <span className="section-eyebrow">About Us</span>
+            <h1 className="font-serif text-plum-deep text-4xl md:text-6xl leading-tight mt-4 max-w-4xl">
+              Built by a Consultant Who’s Done It, Not Read About It
+            </h1>
+          </motion.div>
 
-      {/* Story Section */}
-      <section className="py-20 lg:py-32 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-              <div className="absolute -inset-4 bg-primary/5 rounded-3xl -z-10 transform -rotate-2"></div>
-              <div className="rounded-2xl overflow-hidden shadow-2xl h-[600px]">
-                <div
-                  className="h-full w-full bg-cover bg-center"
-                  data-alt="Founders discussing strategy in a high-end boardroom"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnGvzK0Yo3A_cRdiTUlBBqR-I-5Pgqr8LfR2xkPS5CiaCgy3i2G6S1HO5xYzQiirrwnBEg-7EuRDbHnJGH5NX2KEPrLxOflgQkQL5ujAIJYak4ijic6tW7dH4gcccrZ6RPiVFt4yYYL5ZwiKEA2RgppuTPTGQaoiX9mLB2skbioVSrg-sq-OHRZ1iJ3RXLKiNWeACP5z7madeyikaeivBzKZsH234SBKkG64yf4XEpaxMaNvskRldICcsXrwy7Qe7NmyzlYlV5QwOM')",
-                  }}
-                ></div>
-              </div>
-              <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-xl shadow-xl max-w-xs hidden lg:block border border-gray-100">
-                <span className="text-6xl text-primary/20 font-serif absolute top-4 left-4">
-                  &quot;
-                </span>
-                <p className="relative z-10 text-gray-600 italic mb-4 pt-4">
-                  The traditional consulting model is broken. We built the
-                  alternative we wished we had.
-                </p>
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-10 h-10 rounded-full bg-gray-200 bg-cover bg-center"
-                    style={{
-                      backgroundImage:
-                        "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJFYXJ1DI-tr5aLHLE07n1pKPY2ePI8WrQZDfLc6DLA7mFN2x9g8oSWEah9J8WLphpPB2pnfWhP5C_MwH9nJicNbVWmvaTPmIlfJRs2LZHfoac5FievJjshylwbb9kewpx-QU3EZ8ry0jPjUSG6Hy8RmeB3aeOMEIFcYcr-ieEOpLj0LdHBNDOBOsn-wNd9lkKCSizgG8LOgU8orTItdRS4vwDBubCQU8sR6NP1c5Nu8ddW3mHh2PhBmq3qlNTF--LV_1vs3IE8nfR')",
-                    }}
-                  ></div>
-                  <div>
-                    <p className="font-bold text-sm text-[#131118]">
-                      James Sterling
-                    </p>
-                    <p className="text-xs text-gray-500">Co-Founder, BCS</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-col gap-8">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-[#131118] mb-6">
-                  Our Story: From Corporate to Freedom
-                </h2>
-                <div className="w-20 h-1.5 bg-accent-gold rounded-full"></div>
-              </div>
-              <div className="prose prose-lg text-gray-600">
-                <p>
-                  In 2018, our founders sat in a glass-walled conference room on
-                  the 45th floor of a Manhattan skyscraper. Despite &quot;making
-                  it&quot; to Partner level, they felt trapped. The politics,
-                  the endless travel, and the realization that their expertise
-                  was being sold at a 10x markup while they saw a fraction of
-                  the value.
-                </p>
-                <p className="mt-4">
-                  They realized that the most valuable asset wasn&apos;t the
-                  firm&apos;s brand name—it was their own intellectual property
-                  and ability to solve complex problems.
-                </p>
-                <p className="mt-4">
-                  Business Consulting School was born from a simple mission: to
-                  democratize access to elite consulting frameworks and business
-                  models. We exist to bridge the gap between being a
-                  high-performing employee and a high-revenue independent
-                  business owner.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-8 pt-4">
-                <div>
-                  <p className="text-4xl font-bold text-primary mb-1">500+</p>
-                  <p className="text-sm text-gray-500 font-medium">
-                    Alumni Success Stories
-                  </p>
-                </div>
-                <div>
-                  <p className="text-4xl font-bold text-primary mb-1">$150M+</p>
-                  <p className="text-sm text-gray-500 font-medium">
-                    Revenue Generated by Alumni
+          <div className="flex flex-col lg:flex-row gap-16 items-start">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+              className="lg:w-3/5 space-y-8 text-gray-bcs-500 text-lg md:text-xl leading-relaxed font-light"
+            >
+              <p>
+                Business Consulting School is the second tier of the ENY Consulting education ecosystem — purpose-built for professionals who have already built a strong career foundation and are ready to monetize their expertise through consulting at the highest level.
+              </p>
+              <p>
+                Where Business Analysis School teaches you how to break into tech and earn a six-figure salary, Business Consulting School teaches you how to take that expertise — or any deep professional expertise — and multiply it. Build a consulting practice that generates six figures and beyond, on your terms, with the freedom and flexibility that corporate employment can never offer.
+              </p>
+              <p>
+                Founded by Eno Eka, who landed her first six-figure consulting contract as a brand-new immigrant to Canada. No local business registration. No network. No prior Canadian consulting experience. Just a strategy, relentless execution, and the conviction that expertise creates its own market. She built that one contract into a multi-seven-figure consulting and education empire — and every framework, template, and strategy in this program comes directly from that journey.
+              </p>
+              <p className="font-bold text-plum-deep">
+                Business Consulting School is a brand of ENY Consulting Inc. — an award-winning global business technology and consulting firm with offices in Canada, the USA, and Nigeria.
+              </p>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3 }}
+              className="lg:w-2/5 w-full sticky top-32"
+            >
+              <div className="bg-cream p-10 rounded-2xl border border-black/5 relative group overflow-hidden">
+                <div className="absolute inset-0 bg-plum/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="w-24 h-24 rounded-full bg-plum-deep flex items-center justify-center text-gold font-serif text-3xl font-bold mb-6">EE</div>
+                  <h4 className="text-gray-bcs-800 font-bold text-center mb-2">Eno Eka</h4>
+                  <p className="text-gray-bcs-300 text-[10px] uppercase tracking-widest font-black text-center mb-6">Founder, ENY Group</p>
+                  <p className="text-gray-bcs-500 text-sm text-center leading-relaxed italic">
+                    "Expertise is the only currency that never devalues. My mission is to help you monetize yours at the highest level possible."
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#131118] mb-4">
-              Our Core Mission
-            </h2>
-            <p className="text-gray-600 text-lg">
-              We operate on a set of non-negotiable principles that prioritize
-              value, integrity, and independence above all else.
+      {/* ===== ENY ECOSYSTEM ===== */}
+      <section className="py-24 bg-plum-deep text-white">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <motion.div {...fadeUp} className="text-center mb-20">
+            <span className="section-eyebrow-gold uppercase tracking-[0.2em] text-[10px] font-black">Institutional Ecosystem</span>
+            <h2 className="font-serif text-4xl md:text-5xl mt-6">The ENY Education Ecosystem</h2>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {ecosystemTiers.map((tier, id) => (
+              <motion.div 
+                key={id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: id * 0.1 }}
+                className={`relative p-10 rounded-2xl border flex flex-col transition-all duration-500 ${tier.current ? 'bg-plum/40 border-gold shadow-2xl shadow-gold/10' : 'bg-white/5 border-white/10 hover:border-white/30'}`}
+              >
+                {tier.current && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-plum-deep text-[9px] font-black px-4 py-1.5 rounded uppercase tracking-[0.1em]">
+                    You Are Here
+                  </div>
+                )}
+                
+                <div className={`text-[10px] font-black uppercase tracking-widest mb-4 ${tier.current ? 'text-gold' : 'text-white/40'}`}>
+                  {tier.tier}
+                </div>
+                
+                <h3 className="font-serif text-2xl mb-6">{tier.name}</h3>
+                <p className={`text-sm leading-relaxed mb-10 ${tier.current ? 'text-white/80' : 'text-white/40'}`}>
+                  {tier.body}
+                </p>
+
+                {tier.cta && (
+                  <div className="mt-auto">
+                    <a 
+                      href={tier.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="text-[10px] font-black uppercase tracking-[0.2em] text-white/50 hover:text-gold transition-colors flex items-center gap-2 group"
+                    >
+                      {tier.cta} <span className="text-lg group-hover:translate-x-2 transition-transform">→</span>
+                    </a>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== BOTTOM CTA ===== */}
+      <section className="py-32 relative overflow-hidden text-center">
+        <div className="absolute inset-0 bg-gradient-to-br from-plum to-orchid" />
+        <div className="diagonal-pattern opacity-[0.05]" />
+        
+        <div className="container mx-auto px-6 max-w-4xl relative z-10 text-white">
+          <motion.div {...fadeUp}>
+            <h2 className="font-serif text-4xl md:text-6xl mb-8 leading-tight">Ready to Take Your Expertise to the Marketplace?</h2>
+            <p className="text-white/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+              The fastest path from employee to consultant starts with a system, not a hope. Join the next cohort and build your practice.
             </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-14 h-14 bg-background-dark rounded-xl flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-accent-gold text-3xl">
-                  diamond
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-primary mb-3">
-                Premium Value
-              </h3>
-              <p className="text-gray-600">
-                We believe that expertise deserves a premium. We teach our
-                members to stop competing on price and start competing on value
-                and outcomes.
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-14 h-14 bg-background-dark rounded-xl flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-accent-gold text-3xl">
-                  verified_user
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-primary mb-3">
-                Radical Integrity
-              </h3>
-              <p className="text-gray-600">
-                Consulting is a trust-based business. We advocate for complete
-                transparency with clients and delivering results that exceed the
-                contract.
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div className="w-14 h-14 bg-background-dark rounded-xl flex items-center justify-center mb-6">
-                <span className="material-symbols-outlined text-accent-gold text-3xl">
-                  hub
-                </span>
-              </div>
-              <h3 className="text-xl font-bold text-primary mb-3">
-                Collective Wisdom
-              </h3>
-              <p className="text-gray-600">
-                No one succeeds in a silo. Our community shares playbooks,
-                referrals, and insights, lifting the entire cohort together.
-              </p>
-            </div>
-          </div>
+            <Link href="/free-training" className="btn btn-gold px-12 py-5 text-sm font-black uppercase tracking-[0.2em] shadow-2xl">
+              Start Free Training
+            </Link>
+          </motion.div>
         </div>
       </section>
-
-      {/* Team Section */}
-      <section className="py-20 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div>
-              <span className="text-primary font-bold uppercase tracking-wider text-sm">
-                Leadership
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#131118] mt-2">
-                Meet the Faculty
-              </h2>
-            </div>
-            <p className="text-gray-600 max-w-md md:text-right">
-              Decades of experience across Fortune 100 boardrooms, now dedicated
-              to your success.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="group relative overflow-hidden rounded-xl">
-              <div className="aspect-[3/4] bg-gray-200">
-                <div
-                  className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJFYXJ1DI-tr5aLHLE07n1pKPY2ePI8WrQZDfLc6DLA7mFN2x9g8oSWEah9J8WLphpPB2pnfWhP5C_MwH9nJicNbVWmvaTPmIlfJRs2LZHfoac5FievJjshylwbb9kewpx-QU3EZ8ry0jPjUSG6Hy8RmeB3aeOMEIFcYcr-ieEOpLj0LdHBNDOBOsn-wNd9lkKCSizgG8LOgU8orTItdRS4vwDBubCQU8sR6NP1c5Nu8ddW3mHh2PhBmq3qlNTF--LV_1vs3IE8nfR')",
-                  }}
-                ></div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h3 className="text-white font-bold text-lg">James Sterling</h3>
-                <p className="text-accent-gold text-sm font-medium">
-                  Founder & CEO
-                </p>
-                <p className="text-gray-300 text-xs mt-2">
-                  Ex-Partner at McKinsey. 20 years in Strategy.
-                </p>
-              </div>
-            </div>
-            <div className="group relative overflow-hidden rounded-xl">
-              <div className="aspect-[3/4] bg-gray-200">
-                <div
-                  className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAKeaOtFW2RN1wfz3mE7cnVSqjXxOoJTtHo0gZqORUfsyvMEll7AKoIeq4qyoaNU_jeWg8o7l5N_xUetMNjkB0PL-bqBZp_nd38eBU2DrMvj3x4LBx0PXWqndvHudbThoA9j3Ap-wvt8YX6Uel1Lv-HF5RqSgougn8upySqBO4PbJeOzcK8K3FOQL-Tir4J-mrAnNMaBS7060YwPVLiy5zXe7BhkDnSDlBVRx-Nrrx4NnNmcZ1K_x7dzv-xePb6wMdmpS3SQBqijZQp')",
-                  }}
-                ></div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h3 className="text-white font-bold text-lg">
-                  Elena Rodriguez
-                </h3>
-                <p className="text-accent-gold text-sm font-medium">
-                  Head of Curriculum
-                </p>
-                <p className="text-gray-300 text-xs mt-2">
-                  Specialist in Operational Efficiency & Lean Six Sigma.
-                </p>
-              </div>
-            </div>
-            <div className="group relative overflow-hidden rounded-xl">
-              <div className="aspect-[3/4] bg-gray-200">
-                <div
-                  className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEygagwN4KEKWssal5Z3pqK1LyX1VXH9oPxRD1bEYAKrRVZmLS4J5abNw7-r55XfkrL9alsfou0DpFDOImNGv-jHDKVVgzHi0xpvLig0fkH7mXxNub_If-OKVt2S-paDddHSjyQD9AljtDNj-SkXN1BuQldMXWIpZNRf2U4Ahv6axIQym-bMX_pP1aMQh59QHiz3zZayJtPxJz1XiM-1qKmU-87A8jwZk7b1RqWuGqfv5hdjRwJB8c37expiE_J5Noe3sAvuEeiX1A')",
-                  }}
-                ></div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h3 className="text-white font-bold text-lg">Marcus Chen</h3>
-                <p className="text-accent-gold text-sm font-medium">
-                  Growth Director
-                </p>
-                <p className="text-gray-300 text-xs mt-2">
-                  Former CMO for Tech Startups. Sales Expert.
-                </p>
-              </div>
-            </div>
-            <div className="group relative overflow-hidden rounded-xl">
-              <div className="aspect-[3/4] bg-gray-200">
-                <div
-                  className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7dWH9YRcCXo-eiNAh7AgdOHkv9aO8cWmlCs994iPMZlfrOYJOxWUdBd9OzKYlc5KvvlkDwfk37o9OZUZ4PUISglmRb8wMENS5Pa6-DpMMrSpRFJ4Pn0WedRukalqbCgbJONulJ75dLtGIPxA4DYNbwsqgI2ayBIyxpnUzMBvoH22neIqXN9r-NAhQWTjzfNSAvH3sy89zKpSUS_i-iJyqSKJWPLeGpBXSTPRsUXswOvm1WVQjcHANLnLFeC3OnklEIx767B-gkgBY')",
-                  }}
-                ></div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h3 className="text-white font-bold text-lg">Sarah Jenkins</h3>
-                <p className="text-accent-gold text-sm font-medium">
-                  Community Lead
-                </p>
-                <p className="text-gray-300 text-xs mt-2">
-                  Connecting alumni and facilitating partnerships.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Global Reach Section */}
-      <section className="py-20 bg-background-dark text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-no-repeat bg-center bg-contain opacity-5 pointer-events-none"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Global Reach, Local Impact
-              </h2>
-              <p className="text-gray-400 text-lg mb-8">
-                Our alumni are transforming businesses in over 35 countries.
-                From London to Singapore, New York to Dubai, the BCS methodology
-                is the global standard for independent consulting.
-              </p>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30">
-                    <span className="material-symbols-outlined">public</span>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xl">35+ Countries</h4>
-                    <p className="text-sm text-gray-500">
-                      Active consultant network
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30">
-                    <span className="material-symbols-outlined">
-                      location_city
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xl">12 Major Hubs</h4>
-                    <p className="text-sm text-gray-500">
-                      Regular local meetups & mastermind events
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="relative h-[400px] w-full bg-white/5 rounded-2xl border border-white/10 p-4 backdrop-blur-sm flex items-center justify-center">
-              <div className="w-full h-full relative">
-                <div className="absolute top-[30%] left-[25%] w-3 h-3 bg-accent-gold rounded-full animate-pulse shadow-[0_0_10px_#D4AF37]"></div>
-                <div className="absolute top-[32%] left-[20%] w-2 h-2 bg-primary rounded-full opacity-60"></div>
-                <div className="absolute top-[25%] left-[48%] w-3 h-3 bg-accent-gold rounded-full animate-pulse shadow-[0_0_10px_#D4AF37] delay-75"></div>
-                <div className="absolute top-[28%] left-[52%] w-2 h-2 bg-primary rounded-full opacity-60"></div>
-                <div className="absolute top-[45%] left-[55%] w-2 h-2 bg-primary rounded-full opacity-60"></div>
-                <div className="absolute top-[50%] left-[75%] w-3 h-3 bg-accent-gold rounded-full animate-pulse shadow-[0_0_10px_#D4AF37] delay-150"></div>
-                <div className="absolute top-[60%] left-[82%] w-2 h-2 bg-primary rounded-full opacity-60"></div>
-                <svg
-                  className="absolute inset-0 w-full h-full pointer-events-none opacity-20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M 200 120 Q 300 50 400 100 T 600 200"
-                    fill="none"
-                    stroke="white"
-                    strokeDasharray="4 4"
-                    strokeWidth="1"
-                  ></path>
-                  <path
-                    d="M 400 100 Q 500 150 600 200"
-                    fill="none"
-                    stroke="white"
-                    strokeDasharray="4 4"
-                    strokeWidth="1"
-                  ></path>
-                </svg>
-                <div className="absolute bottom-6 right-6 bg-black/60 p-4 rounded-lg backdrop-blur-md border border-white/10">
-                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">
-                    Live Activity
-                  </p>
-                  <p className="text-white font-mono text-sm">
-                    New member joined:{" "}
-                    <span className="text-accent-gold">Toronto, CA</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

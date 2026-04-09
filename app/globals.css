@@ -1,57 +1,276 @@
 @import "tailwindcss";
 
+/* ===== BCS DESIGN TOKENS ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --plum: #2A0845;
+  --plum-deep: #1A0530;
+  --plum-mid: #3D1163;
+  --orchid: #96088E;
+  --orchid-lt: #B84DB2;
+  --gold: #D4A843;
+  --gold-lt: #E8C97A;
+  --gold-dark: #b89324;
+  --gold-glow: rgba(212, 168, 67, 0.12);
+  --emerald: #0DB760;
+  --emerald-bg: rgba(13, 183, 96, 0.08);
+  --cream: #FBF8F3;
+  --light: #F5F0EB;
+  --gray-300: #B8AFA5;
+  --gray-500: #7A7068;
+  --gray-800: #2D2620;
+  --white: #FFFFFF;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Sora', -apple-system, sans-serif;
+
+  --background: var(--white);
+  --foreground: var(--gray-800);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-display: var(--font-manrope);
-  
-  --color-primary: #5417cf;
-  --color-accent-gold: #D4AF37;
-  --color-background-light: #ffffff;
-  --color-background-dark: #161121;
-  --color-text-dark: #131118;
-  --color-text-light: #f6f6f8;
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+
+  /* Token aliases for Tailwind utility classes */
+  --color-plum: #2A0845;
+  --color-plum-deep: #1A0530;
+  --color-plum-mid: #3D1163;
+  --color-orchid: #96088E;
+  --color-orchid-lt: #B84DB2;
+  --color-gold: #D4A843;
+  --color-gold-lt: #E8C97A;
+  --color-gold-dark: #b89324;
+  --color-emerald: #0DB760;
+  --color-cream: #FBF8F3;
+  --color-light: #F5F0EB;
+  --color-gray-bcs-300: #B8AFA5;
+  --color-gray-bcs-500: #7A7068;
+  --color-gray-bcs-800: #2D2620;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--sans);
+  color: var(--gray-800);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: var(--orchid);
+  color: var(--white);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--plum-deep); }
+::-webkit-scrollbar-thumb { background: var(--plum-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+.font-serif { font-family: var(--serif); }
+.font-sans { font-family: var(--sans); }
+
+.section-eyebrow {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orchid);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.section-eyebrow-gold {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  line-height: 1.2;
+  margin-bottom: 0.7rem;
+}
+
+.display-h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.card-h3 {
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--gold-glow);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+/* ===== DIAGONAL HERO PATTERN ===== */
+.diagonal-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(212, 168, 67, 0.3) 30px,
+    rgba(212, 168, 67, 0.3) 31px
+  );
+  pointer-events: none;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  letter-spacing: 0.02em;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--plum-deep);
+}
+.btn-gold:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 168, 67, 0.3);
+}
+
+.btn-orchid {
+  background: var(--orchid);
+  color: var(--white);
+}
+.btn-orchid:hover {
+  background: var(--orchid-lt);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-dark {
+  background: var(--plum);
+  color: var(--white);
+}
+.btn-dark:hover {
+  background: var(--plum-mid);
+  transform: translateY(-2px);
+}
+
+/* ===== CARDS ===== */
+.feat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1.4rem;
+  transition: all 0.3s ease;
+}
+.feat-card:hover {
+  border-color: var(--gold);
+  background: rgba(212, 168, 67, 0.05);
+}
+
+.test-card {
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.test-result {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+/* ===== PROGRAM CARDS ===== */
+.prog-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+}
+.prog-card:hover { transform: translateY(-5px); }
+
+.c-foundation { background: linear-gradient(135deg, #1A0530, #2A0845); }
+.c-accelerator {
+  background: linear-gradient(135deg, #2A0845, #46085E);
+  border: 2px solid var(--gold);
+}
+.c-mastermind {
+  background: linear-gradient(135deg, #0A0A0A, #1A1A1A);
+  border: 2px solid rgba(212, 168, 67, 0.5);
+}
+
+/* ===== GOLD GRADIENT TEXT ===== */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #D4AF37 0%, #b89324 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-details > summary {
-  list-style: none;
-}
-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1; 
-}
-::-webkit-scrollbar-thumb {
-  background: #d1d5db; 
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af; 
-}
-
-.primary-gradient-bg {
-  background: linear-gradient(135deg, #5417cf 0%, #3e1099 100%);
-}
+/* ===== DETAILS / SUMMARY RESET ===== */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }

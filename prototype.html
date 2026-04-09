@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Consulting School — Website Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+--plum:#2A0845;--plum-deep:#1A0530;--plum-mid:#3D1163;
+--orchid:#96088E;--orchid-lt:#B84DB2;
+--gold:#D4A843;--gold-lt:#E8C97A;--gold-glow:rgba(212,168,67,.12);
+--emerald:#0DB760;--emerald-bg:rgba(13,183,96,.08);
+--white:#FFF;--cream:#FBF8F3;--light:#F5F0EB;
+--gray-300:#B8AFA5;--gray-500:#7A7068;--gray-800:#2D2620;
+--serif:'Playfair Display',Georgia,serif;
+--sans:'Sora',-apple-system,sans-serif;
+--mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--gray-800);background:var(--white);overflow-x:hidden;line-height:1.65}
+::selection{background:var(--orchid);color:var(--white)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(26,5,48,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.55);text-decoration:none;letter-spacing:.03em;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold)!important;color:var(--plum-deep)!important;padding:.55rem 1.3rem;border-radius:6px;font-weight:700!important;transition:all .3s!important}
+.nav-cta:hover{background:var(--gold-lt)!important;transform:translateY(-1px)}
+
+.ptabs{position:fixed;top:68px;left:0;right:0;z-index:999;background:var(--plum-deep);display:flex;height:40px;overflow-x:auto}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{flex-shrink:0;padding:0 1rem;height:40px;display:flex;align-items:center;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);cursor:pointer;border-bottom:2px solid transparent;transition:all .3s;white-space:nowrap}
+.ptab:hover{color:rgba(255,255,255,.65)}
+.ptab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+.page{display:none;padding-top:108px}.page.active{display:block}
+
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--plum-deep) 0%,var(--plum) 50%,#0A0520 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;top:-25%;right:-10%;width:55vw;height:55vw;background:radial-gradient(circle,rgba(212,168,67,.15) 0%,transparent 60%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{0%{opacity:.5;transform:translate(0,0)}100%{opacity:.9;transform:translate(-4%,3%)}}
+.hero-pattern{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(212,168,67,.3) 30px,rgba(212,168,67,.3) 31px)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:3rem 4rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;background:var(--gold-glow);border:1px solid rgba(212,168,67,.3);border-radius:100px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,4.2vw,3.4rem);color:var(--white);line-height:1.15;margin-bottom:1.2rem}
+.hero h1 em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:540px;margin-bottom:2rem;font-weight:300}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:6px;font-family:var(--sans);font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all .35s;border:none;letter-spacing:.02em}
+.btn-gold{background:var(--gold);color:var(--plum-deep)}.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,168,67,.3)}
+.btn-orchid{background:var(--orchid);color:var(--white)}.btn-orchid:hover{background:var(--orchid-lt);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-dark{background:var(--plum);color:var(--white)}.btn-dark:hover{background:var(--plum-mid);transform:translateY(-2px)}
+
+.container{max-width:1100px;margin:0 auto;padding:0 2.5rem}
+.section{padding:5rem 0}
+.section-plum{background:var(--plum-deep);color:var(--white)}
+.section-cream{background:var(--cream)}
+.section-light{background:var(--light)}
+.section-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orchid);margin-bottom:.7rem}
+.section-plum .section-eyebrow{color:var(--gold)}
+.section-title{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.2;margin-bottom:.7rem}
+.section-desc{font-size:.95rem;color:var(--gray-500);max-width:540px;line-height:1.7;font-weight:300}
+.section-plum .section-desc{color:rgba(255,255,255,.5)}
+.section-header{margin-bottom:2.5rem}
+
+/* PROGRAM CARDS */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.prog-card{border-radius:14px;overflow:hidden;transition:all .4s;position:relative}
+.prog-card:hover{transform:translateY(-5px)}
+.prog-head{padding:1.8rem 1.5rem 1rem}
+.prog-tier{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.prog-card h3{font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:.3rem}
+.prog-price{font-family:var(--serif);font-size:1.8rem;color:var(--white)}
+.prog-old{font-size:.85rem;text-decoration:line-through;color:rgba(255,255,255,.4);margin-right:.4rem}
+.prog-body{padding:1rem 1.5rem 1.2rem}
+.prog-body li{font-size:.8rem;color:rgba(255,255,255,.65);margin-bottom:.35rem;padding-left:1.1rem;position:relative;list-style:none}
+.prog-body li::before{content:'\2713';position:absolute;left:0;color:var(--emerald);font-weight:700;font-size:.72rem}
+.prog-cta{display:block;text-align:center;padding:.7rem;margin:1rem 1.5rem 1.5rem;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none;transition:all .3s}
+
+.c-foundation{background:linear-gradient(135deg,#1A0530,#2A0845)}
+.c-foundation .prog-tier{color:var(--orchid-lt)}
+.c-foundation .prog-cta{background:var(--orchid);color:var(--white)}.c-foundation .prog-cta:hover{background:var(--orchid-lt)}
+
+.c-accelerator{background:linear-gradient(135deg,#2A0845,#46085E);border:2px solid var(--gold)}
+.c-accelerator .prog-tier{color:var(--gold)}
+.c-accelerator .prog-cta{background:var(--gold);color:var(--plum-deep)}.c-accelerator .prog-cta:hover{background:var(--gold-lt)}
+.badge-pop{position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--plum-deep);font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:4px}
+
+.c-mastermind{background:linear-gradient(135deg,#0A0A0A,#1A1A1A);border:2px solid rgba(212,168,67,.5)}
+.c-mastermind .prog-tier{color:var(--gold-lt)}
+.c-mastermind .prog-cta{background:var(--white);color:var(--plum-deep)}.c-mastermind .prog-cta:hover{background:var(--gold-lt)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1.4rem;transition:all .3s}
+.feat-card:hover{border-color:var(--gold);background:rgba(212,168,67,.05)}
+.feat-card h4{font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.feat-card p{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.55}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.test-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:1.5rem;position:relative}
+.test-card::before{content:'\201C';font-family:var(--serif);font-size:3rem;color:var(--gold-glow);position:absolute;top:.3rem;left:1rem;line-height:1}
+.test-card blockquote{font-size:.86rem;color:var(--gray-500);line-height:1.65;margin-bottom:.8rem;font-style:italic}
+.test-author{font-size:.78rem;font-weight:600;color:var(--gray-800)}
+.test-role{font-size:.7rem;color:var(--gray-300)}
+.test-result{display:inline-block;margin-top:.3rem;font-size:.68rem;font-weight:700;color:var(--emerald);background:var(--emerald-bg);padding:.2rem .5rem;border-radius:4px}
+
+/* LEAD MAGNET */
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.lead-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:1.5rem;text-align:center;transition:all .3s}
+.lead-card:hover{box-shadow:0 8px 25px rgba(0,0,0,.06);border-color:var(--gold)}
+.lead-card h4{font-size:.9rem;font-weight:700;margin-bottom:.3rem}
+.lead-card p{font-size:.8rem;color:var(--gray-500);margin-bottom:.8rem;line-height:1.55}
+
+/* CTA */
+.cta-section{position:relative;padding:4.5rem 0;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--plum),var(--orchid))}
+.cta-inner{position:relative;z-index:2;max-width:600px;margin:0 auto;text-align:center}
+.cta-inner h2{font-family:var(--serif);font-size:1.9rem;color:var(--white);margin-bottom:.7rem}
+.cta-inner p{color:rgba(255,255,255,.7);margin-bottom:1.5rem;font-weight:300}
+
+/* FOOTER */
+.footer{background:var(--plum-deep);color:rgba(255,255,255,.45);padding:3.5rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.footer-brand{font-family:var(--serif);font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:.7rem}
+.footer-brand span{color:var(--gold)}
+.footer-desc{font-size:.8rem;line-height:1.6;max-width:260px}
+.footer h4{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-300);margin-bottom:.7rem}
+.footer a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.8rem;display:block;margin-bottom:.4rem;transition:color .3s}
+.footer a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;font-size:.72rem}
+
+.dn,.cn{display:none;margin:.5rem 0;padding:.5rem .7rem;font-family:var(--mono);font-size:.65rem;border-radius:0 4px 4px 0}
+.dn{border-left:3px solid var(--gold);background:rgba(212,168,67,.06);color:var(--gold)}
+.cn{border-left:3px solid var(--emerald);background:rgba(13,183,96,.05);color:var(--emerald)}
+.dev-notes-on .dn,.dev-notes-on .cn{display:block}
+.dev-toggle{position:fixed;bottom:1rem;right:1rem;z-index:9999;background:var(--plum);color:var(--gold);border:1px solid var(--gold);padding:.45rem .9rem;border-radius:6px;font-family:var(--mono);font-size:.65rem;cursor:pointer}
+
+@media(max-width:900px){.nav-links{display:none}.hero-content{padding:2rem 1.5rem}.container{padding:0 1.5rem}.prog-grid,.feat-grid,.lead-grid{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-logo">Business <span>Consulting</span> School</a>
+  <div class="nav-links">
+    <a href="#" onclick="show('home')">Home</a>
+    <a href="#" onclick="show('free')">Free Training</a>
+    <a href="#" onclick="show('programs')">Programs</a>
+    <a href="#" onclick="show('resources')">Resources</a>
+    <a href="#" onclick="show('about')">About</a>
+    <a href="#" onclick="show('contact')">Contact</a>
+    <a href="#" class="nav-cta">Apply Now</a>
+  </div>
+</nav>
+
+<div class="ptabs">
+  <div class="ptab active" onclick="show('home')">Home</div>
+  <div class="ptab" onclick="show('free')">Free Training</div>
+  <div class="ptab" onclick="show('programs')">Programs</div>
+  <div class="ptab" onclick="show('resources')">Resources</div>
+  <div class="ptab" onclick="show('about')">About</div>
+  <div class="ptab" onclick="show('testimonials')">Success Stories</div>
+  <div class="ptab" onclick="show('contact')">Contact</div>
+</div>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="p-home">
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">For Professionals Ready to Consult</div>
+      <h1>Turn Your Expertise Into a <em>Six-Figure Consulting Practice</em></h1>
+      <p class="hero-sub">Business Consulting School teaches experienced professionals how to package their knowledge, land consulting contracts, and build profitable consulting businesses — without starting from zero, without cold calling, and without guessing.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-gold" onclick="show('free')">Start Free Training</a>
+        <a href="#" class="btn btn-outline" onclick="show('programs')">Explore Programs</a>
+      </div>
+      <div class="cn">CONVERSION: Free training CTA is primary. Drives to masterclass opt-in. Feeds GHL consulting pipeline. Application CTA is secondary for high-intent visitors.</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">The Problem</div>
+        <h2 class="section-title">You\u2019re Earning a Salary When Your Expertise Is Worth 3\u201310x More</h2>
+      </div>
+      <div style="max-width:660px">
+        <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">You have 5, 10, maybe 15+ years of professional experience. You\u2019ve solved hard problems, led teams, and delivered results that made other people rich. But you\u2019re still trading your most valuable asset \u2014 your expertise \u2014 for a fixed salary that doesn\u2019t reflect what you\u2019re actually worth.</p>
+        <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">You\u2019ve thought about consulting. Maybe you\u2019ve even tried it \u2014 a side project here, a referral there. But you don\u2019t have a system. You don\u2019t have a pipeline. You don\u2019t have the positioning, the pricing strategy, or the proposal templates that turn conversations into contracts.</p>
+        <p style="color:var(--gray-800);font-weight:600;line-height:1.8">That changes here. Business Consulting School gives you the exact system to go from experienced professional to high-paid consultant \u2014 with clients, contracts, and recurring revenue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-plum">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">The Consulting System</div>
+        <h2 class="section-title" style="color:var(--white)">Five Pillars of a Profitable Consulting Practice</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card"><h4>1. Position</h4><p>Define your niche, craft your unique value proposition, and become the obvious choice in your space. Stop competing on price. Start competing on authority.</p></div>
+        <div class="feat-card"><h4>2. Package</h4><p>Turn your expertise into consulting offers that command premium fees. Retainers, project-based engagements, advisory packages \u2014 structured for recurring revenue.</p></div>
+        <div class="feat-card"><h4>3. Price</h4><p>Learn the pricing psychology and strategies that let you charge what you\u2019re worth. Rate anchoring, value-based pricing, and the tier structure that maximizes deal size.</p></div>
+        <div class="feat-card"><h4>4. Pitch</h4><p>Master the art of landing clients without cold calling. Proposals that close, discovery calls that convert, and a personal brand that makes clients come to you.</p></div>
+        <div class="feat-card"><h4>5. Scale</h4><p>Go from solo consultant to consulting firm. Build systems, hire support, create intellectual property, and generate revenue even when you\u2019re not in the room.</p></div>
+        <div class="feat-card"><h4>6. Lead</h4><p>Develop executive presence, thought leadership positioning, and the media strategy that turns you from consultant into industry authority.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="section section-plum" style="padding-top:0">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Our Programs</div>
+        <h2 class="section-title" style="color:var(--white)">Choose Your Consulting Track</h2>
+        <p class="section-desc">Three programs. Three levels of support. One proven system. Choose the track that matches where you are and how fast you want to move.</p>
+      </div>
+      <div class="prog-grid">
+        <div class="prog-card c-foundation">
+          <div class="prog-head">
+            <div class="prog-tier">Foundation</div>
+            <h3>Consulting Foundations Program</h3>
+            <div class="prog-price"><span class="prog-old">$4,997</span>$2,997</div>
+          </div>
+          <div class="prog-body"><ul>
+            <li>Consulting fundamentals & methodology</li>
+            <li>Niche definition & UVP development</li>
+            <li>Offer creation & pricing strategy</li>
+            <li>Proposal writing & client acquisition</li>
+            <li>100 Consulting Models framework</li>
+            <li>Proposal templates & scripts</li>
+            <li>8 weekly group coaching sessions</li>
+            <li>6-month community access</li>
+          </ul></div>
+          <a href="#" class="prog-cta">Enroll Now</a>
+        </div>
+        <div class="prog-card c-accelerator">
+          <div class="prog-head">
+            <div class="badge-pop">Most Popular</div>
+            <div class="prog-tier">Accelerator</div>
+            <h3>Consulting Business Accelerator</h3>
+            <div class="prog-price"><span class="prog-old">$9,997</span>$4,997</div>
+          </div>
+          <div class="prog-body"><ul>
+            <li>Everything in Foundation PLUS:</li>
+            <li>Complete business setup (legal, brand, web)</li>
+            <li>Client acquisition frameworks & funnels</li>
+            <li>Contract negotiation training</li>
+            <li>Personal brand development</li>
+            <li>12 bi-weekly 1:1 coaching sessions</li>
+            <li>Done-with-you business launch</li>
+            <li>12-month premium support</li>
+          </ul></div>
+          <a href="#" class="prog-cta">Apply Now</a>
+        </div>
+        <div class="prog-card c-mastermind">
+          <div class="prog-head">
+            <div class="prog-tier">Mastermind</div>
+            <h3>Consulting Mastermind</h3>
+            <div class="prog-price">$997<span style="font-size:.7rem;color:rgba(255,255,255,.4)">/month</span></div>
+          </div>
+          <div class="prog-body"><ul>
+            <li>Ongoing peer learning & accountability</li>
+            <li>Monthly group strategy calls</li>
+            <li>Quarterly deal review & pipeline audit</li>
+            <li>Guest expert sessions</li>
+            <li>Private community access</li>
+            <li>Annual retreat (in-person)</li>
+            <li>Priority referral network</li>
+            <li>Requires Accelerator graduation</li>
+          </ul></div>
+          <a href="#" class="prog-cta">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES PREVIEW -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Free Resources</div>
+        <h2 class="section-title">Start Building Your Practice \u2014 For Free</h2>
+      </div>
+      <div class="lead-grid">
+        <div class="lead-card">
+          <h4>&#x1F3AC; Free Masterclass</h4>
+          <p>How to Land Your First Six-Figure Consulting Contract in 90 Days</p>
+          <a href="#" class="btn btn-gold" style="font-size:.78rem" onclick="show('free')">Watch Free</a>
+        </div>
+        <div class="lead-card">
+          <h4>&#x1F4D6; 100 Consulting Models</h4>
+          <p>The definitive guide to 100 frameworks across 8 consulting categories</p>
+          <a href="#" class="btn btn-gold" style="font-size:.78rem">Download Free</a>
+        </div>
+        <div class="lead-card">
+          <h4>&#x1F4DD; Proposal Template</h4>
+          <p>The fill-in-the-blank consulting proposal used to land $25M+ in contracts</p>
+          <a href="#" class="btn btn-gold" style="font-size:.78rem">Download Free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Success Stories</div>
+        <h2 class="section-title">From Employee to Consultant. Their Stories.</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <blockquote>I was a senior business analyst earning $120K. After the Consulting Accelerator, I launched my own practice and billed $180K in my first year \u2014 working fewer hours with more freedom.</blockquote>
+          <div class="test-author">Former Senior BA</div><div class="test-role">Calgary, Canada</div>
+          <div class="test-result">$180K First Year Revenue</div>
+        </div>
+        <div class="test-card">
+          <blockquote>The proposal templates and negotiation scripts alone were worth the entire investment. I landed a $45,000 consulting contract within 3 weeks of completing the program.</blockquote>
+          <div class="test-author">Management Consultant</div><div class="test-role">Lagos, Nigeria</div>
+          <div class="test-result">$45K Contract in 3 Weeks</div>
+        </div>
+        <div class="test-card">
+          <blockquote>Coach Eno\u2019s STORY framework completely transformed how I position myself. I went from chasing clients to having them reach out to me. My pipeline has never been stronger.</blockquote>
+          <div class="test-author">Independent Consultant</div><div class="test-role">London, UK</div>
+          <div class="test-result">Inbound Client Pipeline</div>
+        </div>
+        <div class="test-card">
+          <blockquote>I had 15 years of experience but no idea how to package it. The Accelerator gave me the system. Within 6 months, I had 3 retainer clients and was earning more than my corporate salary.</blockquote>
+          <div class="test-author">Former Operations Director</div><div class="test-role">Atlanta, USA</div>
+          <div class="test-result">3 Retainer Clients in 6 Months</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section section-cream">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center">
+        <div style="background:linear-gradient(135deg,var(--plum),rgba(212,168,67,.15));border-radius:14px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--serif);font-size:3rem;color:rgba(255,255,255,.1)">EE</div><div class="dn" style="position:absolute">DEV: Professional photo of Eno. Editorial portrait.</div></div>
+        <div>
+          <div class="section-eyebrow">Your Instructor</div>
+          <h2 class="section-title">Eno Eka Built This System From Experience, Not Theory</h2>
+          <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">Eno landed her first six-figure consulting contract within months of arriving in Canada \u2014 as a new immigrant with no local connections and no registered business. She built that into a multi-seven-figure consulting and education empire spanning three continents.</p>
+          <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">She\u2019s led $6B+ transformation projects, trained 100,000+ professionals, been featured in Forbes, and been named one of Canada\u2019s Top 100 Most Powerful Women. She teaches what she\u2019s done \u2014 not what she\u2019s read about.</p>
+          <a href="#" class="btn btn-dark" style="margin-top:.5rem">Read Eno\u2019s Full Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2>Your Expertise Is Already Valuable. Now Make It Profitable.</h2>
+      <p>Stop trading hours for a salary. Start building a consulting practice that pays you what you\u2019re actually worth.</p>
+      <a href="#" class="btn" style="background:var(--white);color:var(--plum)" onclick="show('free')">Start With Free Training</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Business <span>Consulting</span> School</div>
+          <p class="footer-desc">Teaching experienced professionals how to build profitable consulting practices. A brand of ENY Consulting Inc.</p>
+        </div>
+        <div><h4>Programs</h4><a href="#">Consulting Foundations</a><a href="#">Consulting Accelerator</a><a href="#">Consulting Mastermind</a><a href="#">Corporate Consulting</a></div>
+        <div><h4>Resources</h4><a href="#">Free Masterclass</a><a href="#">100 Consulting Models</a><a href="#">Proposal Template</a><a href="#">Negotiation Scripts</a><a href="#">Blog</a></div>
+        <div><h4>Contact</h4><a href="#">support@businessconsultingschool.com</a><a href="#">+1-587-328-8469</a><a href="#">+234-908-551-5969</a><a href="#">WhatsApp</a><a href="#">Book a Call</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Business Consulting School. A brand of ENY Consulting Inc.</span><span>Privacy &middot; Terms &middot; Refund Policy</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== FREE TRAINING ===== -->
+<div class="page" id="p-free">
+  <section class="hero" style="min-height:80vh">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Free Masterclass \u2022 Instant Access</div>
+      <h1>How to Land Your First <em>Six-Figure Consulting Contract</em> in 90 Days</h1>
+      <p class="hero-sub">Learn the exact system Eno Eka used to go from new immigrant to six-figure consultant, and has since taught to hundreds of professionals worldwide.</p>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.8rem;margin-top:1.5rem">
+        <h3 style="font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:.5rem">Register for Free Instant Access</h3>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:.8rem">Watch immediately. No fluff. Just the consulting launch system.</p>
+        <input style="width:100%;padding:.7rem;margin-bottom:.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--white);font-family:var(--sans);font-size:.85rem" placeholder="Your full name">
+        <input style="width:100%;padding:.7rem;margin-bottom:.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--white);font-family:var(--sans);font-size:.85rem" placeholder="Your best email">
+        <input style="width:100%;padding:.7rem;margin-bottom:.8rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--white);font-family:var(--sans);font-size:.85rem" placeholder="Phone (WhatsApp preferred)">
+        <a href="#" class="btn btn-gold" style="width:100%;justify-content:center">Get Free Access Now</a>
+        <p style="font-size:.68rem;color:rgba(255,255,255,.25);margin-top:.4rem;text-align:center">Free. Instant access. No credit card.</p>
+      </div>
+      <div class="cn">CONVERSION: #1 lead gen page for BCS. Name + email + phone. GHL triggers: instant access, 7-email nurture, WhatsApp follow-up 24hrs, SMS if unopened 48hrs.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PROGRAMS ===== -->
+<div class="page" id="p-programs">
+  <section class="section section-plum" style="padding-top:2rem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Our Programs</div>
+        <h2 class="section-title" style="color:var(--white)">From Foundation to Empire. Choose Your Track.</h2>
+        <p class="section-desc">Every program is designed for one outcome: a profitable consulting practice with real clients, real contracts, and real revenue.</p>
+      </div>
+      <div class="prog-grid">
+        <div class="prog-card c-foundation"><div class="prog-head"><div class="prog-tier">Foundation \u2014 6 Weeks</div><h3>Consulting Foundations</h3><div class="prog-price"><span class="prog-old">$4,997</span>$2,997</div></div><div class="prog-body"><ul><li>Consulting methodology & frameworks</li><li>Niche definition & positioning</li><li>Offer creation & pricing</li><li>Proposal writing mastery</li><li>100 Consulting Models framework</li><li>8 group coaching sessions</li><li>Templates & scripts library</li><li>6-month support</li></ul></div><a href="#" class="prog-cta">Enroll Now</a></div>
+        <div class="prog-card c-accelerator"><div class="prog-head"><div class="badge-pop">Most Popular</div><div class="prog-tier">Accelerator \u2014 12 Weeks</div><h3>Consulting Business Accelerator</h3><div class="prog-price"><span class="prog-old">$9,997</span>$4,997</div></div><div class="prog-body"><ul><li>Everything in Foundation PLUS:</li><li>Complete business setup</li><li>Client acquisition & sales funnels</li><li>Contract negotiation mastery</li><li>Personal brand development</li><li>12 bi-weekly 1:1 coaching</li><li>Done-with-you launch</li><li>12-month premium support</li></ul></div><a href="#" class="prog-cta">Apply Now</a></div>
+        <div class="prog-card c-mastermind"><div class="prog-head"><div class="prog-tier">Mastermind \u2014 Ongoing</div><h3>Consulting Mastermind</h3><div class="prog-price">$997<span style="font-size:.7rem;color:rgba(255,255,255,.4)">/month</span></div></div><div class="prog-body"><ul><li>Monthly strategy calls</li><li>Quarterly pipeline audits</li><li>Guest expert sessions</li><li>Annual in-person retreat</li><li>Priority referral network</li><li>Private community</li><li>Deal review support</li><li>Accelerator grad required</li></ul></div><a href="#" class="prog-cta">Apply Now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== RESOURCES ===== -->
+<div class="page" id="p-resources">
+  <section class="section section-cream" style="padding-top:2rem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Free Resources & Downloads</div>
+        <h2 class="section-title">Tools for Building Your Consulting Practice</h2>
+      </div>
+      <div class="lead-grid">
+        <div class="lead-card"><h4>&#x1F3AC; Free Masterclass</h4><p>How to Land Your First Six-Figure Consulting Contract in 90 Days</p><a href="#" class="btn btn-gold" style="font-size:.75rem" onclick="show('free')">Watch Free</a></div>
+        <div class="lead-card"><h4>&#x1F4D6; 100 Consulting Models</h4><p>Complete guide: 100 frameworks across 8 categories with fee ranges</p><a href="#" class="btn btn-gold" style="font-size:.75rem">Download</a></div>
+        <div class="lead-card"><h4>&#x1F4DD; Consulting Proposal Template</h4><p>8-section fill-in-the-blank proposal with 3-tier pricing structure</p><a href="#" class="btn btn-gold" style="font-size:.75rem">Download</a></div>
+        <div class="lead-card"><h4>&#x1F4AC; Negotiation Scripts</h4><p>8 scripts for anchoring rates, handling objections, and closing deals</p><a href="#" class="btn btn-gold" style="font-size:.75rem">Download</a></div>
+        <div class="lead-card"><h4>&#x1F4B0; Rate Calculator</h4><p>Interactive tool to calculate your consulting rate based on value delivered</p><a href="#" class="btn btn-gold" style="font-size:.75rem">Calculate</a></div>
+        <div class="lead-card"><h4>&#x1F4D8; Expert to Authority eBook</h4><p>The playbook for turning professional expertise into consulting revenue</p><a href="#" class="btn btn-gold" style="font-size:.75rem">Download</a></div>
+      </div>
+      <div class="cn">CONVERSION: All resources gated behind email capture. Each triggers unique GHL nurture sequence. Consulting Models PDF and Proposal Template are highest-converting lead magnets.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="p-about">
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">About Us</div>
+        <h2 class="section-title">Built by a Consultant Who\u2019s Done It, Not Read About It</h2>
+      </div>
+      <div style="max-width:680px">
+        <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">Business Consulting School is the second tier of the ENY education ecosystem \u2014 designed for professionals who have already built a strong career foundation and are ready to monetize their expertise through consulting.</p>
+        <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">Where Business Analysis School teaches you how to break into tech and earn a six-figure salary, Business Consulting School teaches you how to take that expertise and multiply it \u2014 building a consulting practice that generates six figures and beyond, on your terms.</p>
+        <p style="color:var(--gray-500);line-height:1.8;margin-bottom:1rem">Founded by Eno Eka, who landed her first six-figure consulting contract as a new immigrant to Canada with no local business, no connections, and no playbook. She built that into a multi-seven-figure consulting and education empire. Every framework, template, and strategy we teach comes from that lived experience.</p>
+        <p style="color:var(--gray-500);line-height:1.8">Business Consulting School is a brand of ENY Consulting Inc. \u2014 an award-winning global business technology and consulting firm.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div class="page" id="p-testimonials">
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <div class="section-header"><div class="section-eyebrow">Success Stories</div><h2 class="section-title">From Employee to Consultant. From Salary to Freedom.</h2></div>
+      <div class="test-grid">
+        <div class="test-card"><blockquote>I was a senior BA earning $120K. After the Consulting Accelerator, I launched my own practice and billed $180K in my first year \u2014 working fewer hours with more freedom than I ever had as an employee.</blockquote><div class="test-author">Former Senior BA</div><div class="test-role">Calgary, Canada</div><div class="test-result">$180K First Year</div></div>
+        <div class="test-card"><blockquote>The proposal templates and negotiation scripts alone were worth the entire investment. I landed a $45,000 consulting contract within 3 weeks of completing the program.</blockquote><div class="test-author">Management Consultant</div><div class="test-role">Lagos, Nigeria</div><div class="test-result">$45K in 3 Weeks</div></div>
+        <div class="test-card"><blockquote>Coach Eno\u2019s STORY framework completely transformed my positioning. I went from chasing clients to having them reach out to me.</blockquote><div class="test-author">Independent Consultant</div><div class="test-role">London, UK</div><div class="test-result">Inbound Pipeline</div></div>
+        <div class="test-card"><blockquote>15 years of experience but no idea how to package it. The Accelerator gave me the system. 6 months later, 3 retainer clients, earning more than my corporate salary.</blockquote><div class="test-author">Former Ops Director</div><div class="test-role">Atlanta, USA</div><div class="test-result">3 Retainers / 6 Months</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="page" id="p-contact">
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:3rem">
+        <div>
+          <div class="section-eyebrow">Get in Touch</div>
+          <h2 class="section-title">Ready to Build Your Consulting Practice?</h2>
+          <p style="color:var(--gray-500);margin-bottom:1.5rem">Book a call, ask a question, or apply for one of our programs. We respond within 24 hours.</p>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+              <div><label style="font-size:.72rem;font-weight:600;color:var(--gray-500);display:block;margin-bottom:.3rem">First Name</label><input style="width:100%;padding:.65rem;border:1px solid rgba(0,0,0,.1);border-radius:6px;font-family:var(--sans)" placeholder="Your name"></div>
+              <div><label style="font-size:.72rem;font-weight:600;color:var(--gray-500);display:block;margin-bottom:.3rem">Email</label><input style="width:100%;padding:.65rem;border:1px solid rgba(0,0,0,.1);border-radius:6px;font-family:var(--sans)" placeholder="you@email.com"></div>
+            </div>
+            <div><label style="font-size:.72rem;font-weight:600;color:var(--gray-500);display:block;margin-bottom:.3rem">I\u2019m Interested In</label><select style="width:100%;padding:.65rem;border:1px solid rgba(0,0,0,.1);border-radius:6px;font-family:var(--sans)"><option>Consulting Foundations</option><option>Consulting Accelerator</option><option>Consulting Mastermind</option><option>Free Resources</option><option>Other</option></select></div>
+            <a href="#" class="btn btn-gold" style="align-self:flex-start">Send Message</a>
+          </div>
+        </div>
+        <div style="background:var(--plum);border-radius:14px;padding:2rem;color:var(--white)">
+          <h3 style="font-family:var(--serif);font-size:1.2rem;margin-bottom:1rem">Direct Contact</h3>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:.5rem"><strong style="color:var(--gold);font-size:.7rem;display:block">SUPPORT</strong>support@businessconsultingschool.com</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:.5rem"><strong style="color:var(--gold);font-size:.7rem;display:block">CANADA</strong>+1-587-328-8469</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:.5rem"><strong style="color:var(--gold);font-size:.7rem;display:block">NIGERIA</strong>+234-908-551-5969</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:1rem"><strong style="color:var(--gold);font-size:.7rem;display:block">WHATSAPP</strong>wa.me/message/3AIHXB6TNAJ7L1</p>
+          <a href="#" class="btn btn-gold" style="width:100%;justify-content:center">Book a Free Strategy Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button class="dev-toggle" onclick="document.body.classList.toggle('dev-notes-on');this.textContent=document.body.classList.contains('dev-notes-on')?'Hide Dev Notes':'Show Dev Notes'">Show Dev Notes</button>
+
+<script>
+function show(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('p-'+pg);if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  const m={home:0,free:1,programs:2,resources:3,about:4,testimonials:5,contact:6};
+  document.querySelectorAll('.ptab').forEach((t,i)=>t.classList.toggle('active',i===m[pg]));
+}
+</script>
+</body>
+</html>
