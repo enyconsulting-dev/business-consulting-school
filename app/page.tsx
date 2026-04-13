@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const fadeUp = {
@@ -457,15 +458,16 @@ export default function HomePage() {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="lg:w-2/5 w-full aspect-[3/4] relative group"
+              className="lg:w-2/5 w-full aspect-[3/4] relative group shrink-0"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-plum to-orchid rounded-2xl overflow-hidden shadow-2xl">
-                <div className="absolute inset-0 flex items-center justify-center text-white/10 font-serif text-[12rem] select-none group-hover:scale-110 transition-transform duration-700">EE</div>
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-              </div>
-              {/* Gold borders */}
-              <div className="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-gold/40 rounded-tl-2xl" />
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-gold/40 rounded-br-2xl" />
+               <Image 
+                  src="/EnoTr8.png" 
+                  alt="Eno Eka"
+                  fill
+                  className="object-contain object-bottom transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+
             </motion.div>
 
             <motion.div 
