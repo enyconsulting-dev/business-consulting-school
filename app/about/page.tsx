@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const fadeUp = {
@@ -84,7 +85,14 @@ export default function AboutPage() {
               <div className="bg-cream p-10 rounded-2xl border border-black/5 relative group overflow-hidden">
                 <div className="absolute inset-0 bg-plum/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-24 h-24 rounded-full bg-plum-deep flex items-center justify-center text-gold font-serif text-3xl font-bold mb-6">EE</div>
+                  <div className="w-full aspect-[4/5] rounded-xl bg-plum-deep overflow-hidden mb-8 border border-gold/20 shadow-2xl relative group-hover:border-gold/50 transition-colors">
+                    <Image 
+                      src="/Eno glossy Tr.png" 
+                      alt="Eno Eka"
+                      fill
+                      className="object-cover object-top hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
                   <h4 className="text-gray-bcs-800 font-bold text-center mb-2">Eno Eka</h4>
                   <p className="text-gray-bcs-300 text-[10px] uppercase tracking-widest font-black text-center mb-6">Founder, ENY Group</p>
                   <p className="text-gray-bcs-500 text-sm text-center leading-relaxed italic">

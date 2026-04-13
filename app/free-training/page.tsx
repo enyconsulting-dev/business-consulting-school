@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const fadeUp = {
@@ -144,6 +145,54 @@ export default function FreeTrainingPage() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== MEET YOUR INSTRUCTOR ===== */}
+      <section className="py-24 bg-plum-deep text-white overflow-hidden relative">
+        <div className="diagonal-pattern opacity-[0.05]" />
+        <div className="container mx-auto px-6 max-w-7xl relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-20">
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:w-1/3 w-full max-w-[400px]"
+            >
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-gold/30 shadow-2xl group">
+                <Image 
+                  src="/Eno Black n white1.png" 
+                  alt="Eno Eka"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-plum-deep via-transparent to-transparent opacity-60" />
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:w-2/3"
+            >
+              <span className="section-eyebrow-gold uppercase tracking-[0.2rem] text-[10px] font-black">Your Instructor</span>
+              <h2 className="font-serif text-3xl md:text-5xl mt-4 mb-8 leading-tight">
+                Built by a Consultant Who’s Done It, Not Read About It
+              </h2>
+              <div className="space-y-6 text-white/70 text-lg leading-relaxed font-light max-w-3xl">
+                <p>
+                  Eno Eka landed her first six-figure consulting contract within months of arriving in Canada as a new immigrant — with no local connections, no registered business, and no playbook to follow.
+                </p>
+                <p>
+                  She built that initial contract into a multi-seven-figure empire, led $6B+ digital transformations, and has been featured in Forbes as one of Canada’s Top 100 Most Powerful Women.
+                </p>
+                <p className="font-serif text-2xl text-gold italic pt-4">
+                  "I don't teach theory. I teach the exact system I use every day to land high-value contracts and build recurring revenue."
+                </p>
               </div>
             </motion.div>
           </div>
