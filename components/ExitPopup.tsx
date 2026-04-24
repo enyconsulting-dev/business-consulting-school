@@ -3,11 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { submitToWebhook } from "@/lib/webhook";
 
 export function ExitPopup() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Show once per session
@@ -81,20 +84,38 @@ export function ExitPopup() {
                   </p>
                   
                   <form 
-                    onSubmit={(e) => {
+                    onSubmit={async (e) => {
                       e.preventDefault();
-                      setSubmitted(true);
+                      setLoading(true);
+                      const success = await submitToWebhook({
+                        email,
+                        source: "BCS",
+                        tag: "BCS Resource",
+                        type: "resource",
+                        formName: "100 Proven Consulting Models (Exit Popup)",
+                      });
+                      if (success) {
+                        setSubmitted(true);
+                      }
+                      setLoading(false);
                     }} 
                     className="space-y-4"
                   >
                     <input 
                       type="email" 
                       placeholder="Your email address" 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep text-center"
                       required
+                      disabled={loading}
                     />
-                    <button className="btn btn-gold w-full justify-center py-5 uppercase font-black tracking-widest">
-                      Download Free
+                    <button 
+                      type="submit"
+                      disabled={loading}
+                      className="btn btn-gold w-full justify-center py-5 uppercase font-black tracking-widest disabled:opacity-50"
+                    >
+                      {loading ? "Sending..." : "Download Free"}
                     </button>
                     <button 
                       type="button"

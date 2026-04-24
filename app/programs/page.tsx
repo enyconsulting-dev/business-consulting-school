@@ -201,7 +201,7 @@ export default function ProgramsPage() {
               Book a free 15-minute strategy call with our team. We’ll assess your experience, goals, and timeline, and recommend the program that gives you the fastest path to consulting revenue. No pressure. No obligation.
             </p>
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-6">
-              <a href="https://calendly.com/enyconsulting/strategy" target="_blank" rel="noopener noreferrer" className="btn btn-gold px-10 py-5 group shadow-2xl">
+              <a href="https://link.enyconsulting.ca/widget/bookings/enrollment-specialist-call" target="_blank" rel="noopener noreferrer" className="btn btn-gold px-10 py-5 group shadow-2xl">
                 Book a Free Strategy Call <span className="inline-block group-hover:translate-x-2 transition-transform ml-2">→</span>
               </a>
               <p className="text-gray-bcs-300 text-xs font-bold uppercase tracking-widest">Enrollment lines open</p>

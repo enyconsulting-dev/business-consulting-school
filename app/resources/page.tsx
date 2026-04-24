@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { submitToWebhook } from "@/lib/webhook";
 
 const resources = [
   {
@@ -58,10 +59,21 @@ const resources = [
 export default function ResourcesPage() {
   const [selectedResource, setSelectedResource] = useState<typeof resources[0] | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: ""
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleClose = () => {
     setSelectedResource(null);
     setSubmitted(false);
+    setLoading(false);
+    setFormData({ fullName: "", email: "" });
   };
 
   return (
@@ -200,26 +212,52 @@ export default function ResourcesPage() {
                     >
                       <p className="text-gray-bcs-800 text-center font-bold mb-8">Enter your best email to receive your download link immediately.</p>
                       <form 
-                        onSubmit={(e) => {
+                        onSubmit={async (e) => {
                           e.preventDefault();
-                          setSubmitted(true);
+                          if (!selectedResource) return;
+                          setLoading(true);
+                          const success = await submitToWebhook({
+                            ...formData,
+                            resourceTitle: selectedResource.title,
+                            resourceType: selectedResource.type,
+                            source: "BCS",
+                            tag: "BCS Resource",
+                            type: "resource",
+                            formName: "Lead Magnet Download",
+                          });
+                          if (success) {
+                            setSubmitted(true);
+                          }
+                          setLoading(false);
                         }} 
                         className="space-y-4"
                       >
                         <input 
                           type="text" 
+                          name="fullName"
                           placeholder="Your Full Name" 
+                          value={formData.fullName}
+                          onChange={handleChange}
                           className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep font-sans"
                           required
+                          disabled={loading}
                         />
                         <input 
                           type="email" 
+                          name="email"
                           placeholder="Your Best Email Address" 
+                          value={formData.email}
+                          onChange={handleChange}
                           className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep font-sans"
                           required
+                          disabled={loading}
                         />
-                        <button className="btn btn-gold w-full justify-center py-5 uppercase font-black tracking-widest mt-4">
-                          Send My {selectedResource.type}
+                        <button 
+                          type="submit"
+                          disabled={loading}
+                          className="btn btn-gold w-full justify-center py-5 uppercase font-black tracking-widest mt-4 disabled:opacity-50"
+                        >
+                          {loading ? "Sending..." : `Send My ${selectedResource.type}`}
                         </button>
                       </form>
                       <p className="text-[10px] text-gray-bcs-300 text-center mt-6 uppercase tracking-widest font-bold">

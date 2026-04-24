@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { submitToWebhook } from "@/lib/webhook";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -13,6 +14,18 @@ const fadeUp = {
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    interest: "Consulting Foundations",
+    message: ""
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   return (
     <div className="pt-[68px]">
@@ -57,9 +70,20 @@ export default function ContactPage() {
                   >
                     <h2 className="font-serif text-3xl text-plum-deep mb-10">Send Us a Message</h2>
                     <form 
-                      onSubmit={(e) => {
+                      onSubmit={async (e) => {
                         e.preventDefault();
-                        setSubmitted(true);
+                        setLoading(true);
+                        const success = await submitToWebhook({
+                          ...formData,
+                          source: "BCS",
+                          tag: "BCS Contact",
+                          type: "contact",
+                          formName: "Standard Inquiry",
+                        });
+                        if (success) {
+                          setSubmitted(true);
+                        }
+                        setLoading(false);
                       }} 
                       className="space-y-6"
                     >
@@ -68,18 +92,26 @@ export default function ContactPage() {
                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-bcs-300 mb-2 block ml-1">First Name</label>
                           <input 
                             type="text" 
+                            name="fullName"
                             placeholder="Your First Name" 
+                            value={formData.fullName}
+                            onChange={handleChange}
                             className="w-full bg-cream border border-black/5 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep"
                             required
+                            disabled={loading}
                           />
                         </div>
                         <div>
                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-bcs-300 mb-2 block ml-1">Email Address</label>
                           <input 
                             type="email" 
+                            name="email"
                             placeholder="you@email.com" 
+                            value={formData.email}
+                            onChange={handleChange}
                             className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep"
                             required
+                            disabled={loading}
                           />
                         </div>
                       </div>
@@ -88,14 +120,24 @@ export default function ContactPage() {
                         <label className="text-[10px] font-black uppercase tracking-widest text-gray-bcs-300 mb-2 block ml-1">Phone (Optional)</label>
                         <input 
                           type="tel" 
+                          name="phone"
                           placeholder="+1 (555) 000-0000" 
+                          value={formData.phone}
+                          onChange={handleChange}
                           className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep"
+                          disabled={loading}
                         />
                       </div>
 
                       <div>
                         <label className="text-[10px] font-black uppercase tracking-widest text-gray-bcs-300 mb-2 block ml-1">I’m Interested In</label>
-                        <select className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep appearance-none">
+                        <select 
+                          name="interest"
+                          value={formData.interest}
+                          onChange={handleChange}
+                          className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep appearance-none"
+                          disabled={loading}
+                        >
                           <option>Consulting Foundations</option>
                           <option>Consulting Accelerator</option>
                           <option>Consulting Mastermind</option>
@@ -108,14 +150,22 @@ export default function ContactPage() {
                         <label className="text-[10px] font-black uppercase tracking-widest text-gray-bcs-300 mb-2 block ml-1">Message</label>
                         <textarea 
                           rows={6} 
+                          name="message"
                           placeholder="How can we help you build your practice?" 
+                          value={formData.message}
+                          onChange={handleChange}
                           className="w-full bg-cream border border-black/10 rounded-xl px-6 py-4 outline-none focus:border-gold transition-colors text-plum-deep resize-none"
                           required
+                          disabled={loading}
                         />
                       </div>
 
-                      <button type="submit" className="btn btn-gold px-12 py-5 text-sm font-black uppercase tracking-widest shadow-2xl">
-                        Send Message
+                      <button 
+                        type="submit" 
+                        disabled={loading}
+                        className="btn btn-gold px-12 py-5 text-sm font-black uppercase tracking-widest shadow-2xl disabled:opacity-50"
+                      >
+                        {loading ? "Sending..." : "Send Message"}
                       </button>
                     </form>
                   </motion.div>
@@ -215,7 +265,7 @@ export default function ContactPage() {
             viewport={{ once: true }}
             className="shrink-0"
           >
-            <a href="https://calendly.com/enyconsulting/strategy" target="_blank" rel="noopener noreferrer" className="btn btn-dark px-12 py-5 text-sm font-black uppercase tracking-widest group shadow-xl hover:shadow-2xl">
+            <a href="https://link.enyconsulting.ca/widget/bookings/enrollment-specialist-call" target="_blank" rel="noopener noreferrer" className="btn btn-dark px-12 py-5 text-sm font-black uppercase tracking-widest group shadow-xl hover:shadow-2xl">
               Book Your Free Call <span className="inline-block group-hover:translate-x-2 transition-transform ml-2">→</span>
             </a>
             <p className="text-[10px] text-gray-bcs-300 font-bold uppercase tracking-widest mt-6 text-center">Auto-sends prep questionnaire</p>

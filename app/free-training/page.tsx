@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { submitToWebhook } from "@/lib/webhook";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -22,6 +23,16 @@ const discovers = [
 
 export default function FreeTrainingPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: ""
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   return (
     <div className="pt-[68px]">
@@ -86,32 +97,59 @@ export default function FreeTrainingPage() {
                       <p className="text-white/40 text-sm mb-8 text-center">Watch immediately. No fluff. Just the consulting launch system.</p>
                       
                       <form 
-                        onSubmit={(e) => {
+                        onSubmit={async (e) => {
                           e.preventDefault();
-                          setSubmitted(true);
+                          setLoading(true);
+                          const success = await submitToWebhook({
+                            ...formData,
+                            source: "BCS",
+                            tag: "BCS Free Masterclass",
+                            type: "free masterclass",
+                            formName: "Masterclass Registration",
+                          });
+                          if (success) {
+                            setSubmitted(true);
+                          }
+                          setLoading(false);
                         }} 
                         className="space-y-4"
                       >
                         <input 
                           type="text" 
+                          name="fullName"
                           placeholder="Your full name" 
+                          value={formData.fullName}
+                          onChange={handleChange}
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-5 py-4 text-white placeholder:text-white/20 outline-none focus:border-gold/50 transition-all font-sans"
                           required
+                          disabled={loading}
                         />
                         <input 
                           type="email" 
+                          name="email"
                           placeholder="Your best email" 
+                          value={formData.email}
+                          onChange={handleChange}
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-5 py-4 text-white placeholder:text-white/20 outline-none focus:border-gold/50 transition-all font-sans"
                           required
+                          disabled={loading}
                         />
                         <input 
                           type="tel" 
+                          name="phone"
                           placeholder="WhatsApp number preferred" 
+                          value={formData.phone}
+                          onChange={handleChange}
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-5 py-4 text-white placeholder:text-white/20 outline-none focus:border-gold/50 transition-all font-sans"
                           required
+                          disabled={loading}
                         />
-                        <button type="submit" className="btn btn-gold w-full justify-center py-5 text-sm font-black uppercase tracking-widest mt-4">
-                          Get Free Access Now
+                        <button 
+                          type="submit" 
+                          disabled={loading}
+                          className="btn btn-gold w-full justify-center py-5 text-sm font-black uppercase tracking-widest mt-4 disabled:opacity-50"
+                        >
+                          {loading ? "Registering..." : "Get Free Access Now"}
                         </button>
                       </form>
                       <p className="text-[10px] text-white/20 mt-6 text-center uppercase tracking-widest font-bold">
