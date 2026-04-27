@@ -275,6 +275,12 @@ export default function ResourcesPage() {
                       <h4 className="font-serif text-xl text-plum-deep mb-4">Your download is on its way.</h4>
                       <p className="text-gray-bcs-500 text-sm leading-relaxed mb-10 font-bold italic">Check your inbox. While you wait, see how our graduates have built profitable consulting practices:</p>
                       
+                      {selectedResource.title === "From Expert to Authority eBook (PDF)" && (
+                        <a href="/BCS_From_Expert_to_Authority_eBook.pdf" download className="btn btn-gold w-full justify-center py-4 text-xs font-black uppercase tracking-widest mb-4">
+                          Download eBook Now →
+                        </a>
+                      )}
+                      
                       <Link href="/success-stories" onClick={handleClose} className="btn btn-dark w-full justify-center py-4 text-xs font-black uppercase tracking-widest">
                         See Success Stories →
                       </Link>
