@@ -20,15 +20,17 @@ const resources = [
     sub: "100 frameworks across 8 categories with fee ranges",
     desc: "The definitive library of consulting frameworks used by the world's top firms, adapted for independent consultants.",
     type: "PDF Library",
-    featured: true
+    featured: true,
+    fileName: "bcs consulting models.pdf"
   },
   {
     emoji: "📝",
-    title: "Corporate Consulting Proposal Template (DOCX)",
+    title: "Corporate Consulting Proposal Template (PDF)",
     sub: "8-section fill-in-the-blank with 3-tier pricing",
     desc: "Stop starting from scratch. Use the exact proposal structure that has won over $25M in consulting contracts.",
     type: "Template",
-    featured: true
+    featured: true,
+    fileName: "BCS CONSULTING TEMPLATE.pdf"
   },
   {
     emoji: "💬",
@@ -52,7 +54,8 @@ const resources = [
     sub: "the playbook for building a consulting brand",
     desc: "The complete playbook for positioning yourself as the go-to authority in your niche and attracting high-value clients.",
     type: "eBook",
-    featured: false
+    featured: false,
+    fileName: "BCS_From_Expert_to_Authority_eBook.pdf"
   }
 ];
 
@@ -272,9 +275,9 @@ export default function ResourcesPage() {
                       className="text-center"
                     >
                       <div className="text-5xl mb-6">✅</div>
-                      <h4 className="font-serif text-xl text-plum-deep mb-4">Your download is on its way.</h4>
-                      <p className="text-gray-bcs-500 text-sm leading-relaxed mb-10 font-bold italic">Check your inbox. While you wait, see how our graduates have built profitable consulting practices:</p>
-                      
+                      <h4 className="fonfileName && (
+                        <a href={`/${selectedResource.fileName}`} download className="btn btn-gold w-full justify-center py-4 text-xs font-black uppercase tracking-widest mb-4">
+                          Download {selectedResource.type}
                       {selectedResource.title === "From Expert to Authority eBook (PDF)" && (
                         <a href="/BCS_From_Expert_to_Authority_eBook.pdf" download className="btn btn-gold w-full justify-center py-4 text-xs font-black uppercase tracking-widest mb-4">
                           Download eBook Now →
