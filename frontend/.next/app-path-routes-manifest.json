@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/contact/page": "/contact",
+  "/favicon.ico/route": "/favicon.ico",
+  "/free-training/page": "/free-training",
+  "/page": "/",
+  "/programs/page": "/programs",
+  "/resources/page": "/resources",
+  "/success-stories/page": "/success-stories"
+}
