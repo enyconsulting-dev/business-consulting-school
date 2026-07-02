@@ -229,7 +229,7 @@ export default function FreeTrainingPage() {
                   She built that initial contract into a multi-seven-figure empire, led $6B+ digital transformations, and has been featured in Forbes as one of Canada’s Top 100 Most Powerful Women.
                 </p>
                 <p className="font-serif text-2xl text-gold italic pt-4">
-                  "I don't teach theory. I teach the exact system I use every day to land high-value contracts and build recurring revenue."
+                  &quot;I don&apos;t teach theory. I teach the exact system I use every day to land high-value contracts and build recurring revenue.&quot;
                 </p>
               </div>
             </motion.div>

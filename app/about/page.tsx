@@ -96,7 +96,7 @@ export default function AboutPage() {
                   <h4 className="text-gray-bcs-800 font-bold text-center mb-2">Eno Eka</h4>
                   <p className="text-gray-bcs-300 text-[10px] uppercase tracking-widest font-black text-center mb-6">Founder, ENY Group</p>
                   <p className="text-gray-bcs-500 text-sm text-center leading-relaxed italic">
-                    "Expertise is the only currency that never devalues. My mission is to help you monetize yours at the highest level possible."
+                    &quot;Expertise is the only currency that never devalues. My mission is to help you monetize yours at the highest level possible.&quot;
                   </p>
                 </div>
               </div>
