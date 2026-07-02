@@ -4,6 +4,7 @@
  * Uses environment variable NEXT_PUBLIC_WEBHOOK_URL
  */
 
+
 const WEBHOOK_URL = process.env.NEXT_PUBLIC_WEBHOOK_URL;
 
 export async function submitToWebhook(data: Record<string, string | number | boolean | undefined>) {
