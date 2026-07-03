@@ -31,10 +31,10 @@ export async function submitToWebhook(data: Record<string, string | number | boo
       return true;
     }
 
-    console.error("Webhook submission failed:", response.status, response.statusText);
+    console.error("Webhook submission failed check log:", response.status, response.statusText);
     return false;
   } catch (error) {
-    console.error("Error submitting to webhook:", error);
+    console.error("Error submitting to webhook: check log for more info", error);
     return false;
   }
 }

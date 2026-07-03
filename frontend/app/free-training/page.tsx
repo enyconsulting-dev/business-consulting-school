@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitToWebhook } from "@/lib/webhook";
 
+
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
@@ -55,6 +56,7 @@ export default function FreeTrainingPage() {
               >
                 Free Masterclass • Instant Access
               </motion.div>
+              
               
               <motion.h1 
                 initial={{ opacity: 0, y: 20 }}
