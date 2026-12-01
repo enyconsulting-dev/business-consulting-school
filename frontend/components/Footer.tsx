@@ -68,9 +68,9 @@ export function Footer() {
             © 2026 Business Consulting School. A brand of ENY Consulting Inc.
           </div>
           <div className="flex gap-8 uppercase">
-            <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-white transition-colors">Refund Policy</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/terms-of-use" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
           </div>
         </div>
       </div>
